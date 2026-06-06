@@ -1,59 +1,91 @@
-# Task
+# Weather Dashboard
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+A responsive Angular weather dashboard that connects to the [OpenWeatherMap API](https://openweathermap.org/) for real-time weather analytics and multi-day forecasts.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Current weather** — Temperature in Celsius, humidity, wind, pressure, and sunrise
+- **Geolocation** — Uses browser location or defaults to Bengaluru
+- **City search** — Debounced RxJS search with `debounceTime`, `distinctUntilChanged`, and `switchMap`
+- **7-day forecast** — Aggregated timeline from OpenWeatherMap forecast5 API
+- **4-day averages** — Mathematical means for temperature, humidity, wind, and pressure
+- **Loading & error states** — Blue progress bar while loading, yellow retry UI on failure
+- **Auth guard** — Login required to access the dashboard
+- **Tailwind CSS** — Fully responsive glassmorphism UI
 
-```bash
-ng serve
-```
+## Prerequisites
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js 20+ (Angular 21)
+- OpenWeatherMap API key ([free tier](https://openweathermap.org/api))
 
-## Code scaffolding
+## Setup
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+1. Clone the repository and install dependencies:
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+2. Add your OpenWeather API key (either option works):
 
 ```bash
-ng test
+copy .env.example .env
 ```
 
-## Running end-to-end tests
+Edit `.env` and set `OPENWEATHER_API_KEY` to your key, **or** edit `src/environments/environment.secrets.ts` directly.
 
-For end-to-end (e2e) testing, run:
+Get a free key at [openweathermap.org/api](https://openweathermap.org/api). New keys can take up to 2 hours to activate.
+
+3. Start the dev server:
 
 ```bash
-ng e2e
+npm start
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+4. Open `http://localhost:4200` — sign in with any username and a password of 4+ characters.
 
-## Additional Resources
+## Scripts
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Command         | Description       |
+| --------------- | ----------------- |
+| `npm start`     | Dev server        |
+| `npm run build` | Production build  |
+| `npm test`      | Unit tests        |
+
+## GitHub Pages Deployment
+
+1. Update `baseHref` in `angular.json` production config to match your repo name (default: `/weather-dashboard/`).
+
+2. Build for production:
+
+```bash
+npm run build
+```
+
+3. Deploy the `dist/task/browser` folder to GitHub Pages (gh-pages branch or Actions).
+
+4. Set your API key in `src/environments/environment.prod.ts` before building.
+
+## Project Structure
+
+```
+src/app/
+├── core/
+│   ├── guards/          # Auth & guest route guards
+│   ├── models/          # TypeScript interfaces
+│   └── services/        # Auth, weather API, state, geolocation
+├── features/
+│   ├── auth/            # Login page
+│   └── dashboard/       # Main weather dashboard & child components
+└── shared/components/   # Loading bar, error retry, skeleton
+```
+
+## Branching Strategy (recommended)
+
+- `main` — stable production-ready code
+- `develop` — integration branch
+- `feature/*` — feature branches with atomic commits
+
+## Demo Credentials
+
+Any username with a password of at least 4 characters.
